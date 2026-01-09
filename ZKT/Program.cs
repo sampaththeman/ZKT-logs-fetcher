@@ -129,17 +129,26 @@ static class Program
             port = 4370;  // Default ZK port
         }
 
+        Console.Write("Enter machine number: ");
+        if (!int.TryParse(Console.ReadLine(), out int machineNumber))
+        {
+            Console.WriteLine("✗ Invalid machine number.\n");
+            return;
+        }
+
         Console.WriteLine("\nAttempting to connect...");
 
         if (_fingerprintReader.ConnectToDevice(ipAddress, port))
         {
             _isConnected = true;
             Console.WriteLine("✓ Successfully connected to device!");
+            Console.WriteLine($"Machine Number: {machineNumber}");
+            Console.WriteLine($"Device IP: {ipAddress}:{port}\n");
         }
         else
         {
             _isConnected = false;
-            Console.WriteLine("✗ Failed to connect to device. Please check the IP address and port.");
+            Console.WriteLine("✗ Failed to connect to device. Please check the IP address and port.\n");
         }
     }
 
