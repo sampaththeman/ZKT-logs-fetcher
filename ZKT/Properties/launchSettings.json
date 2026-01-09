@@ -1,0 +1,10 @@
+{
+  "profiles": {
+    "ZKT": {
+      "commandName": "Project"
+    },
+    "Container (Dockerfile)": {
+      "commandName": "Docker"
+    }
+  }
+}
