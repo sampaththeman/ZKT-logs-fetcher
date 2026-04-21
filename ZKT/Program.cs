@@ -2,13 +2,19 @@
 using System.Collections.Generic;
 using System.Net;
 using System.Security.Cryptography;
+using ZKT;
 
 /// <summary>
 /// sampath dissanayake 
 /// </summary>
 public class FingerprintReader
 {
-    private ZkSoftwareEU.CZKEUEMNetClass _objCZKEM = new ZkSoftwareEU.CZKEUEMNetClass();
+    private readonly IZKEM _objCZKEM;
+
+    public FingerprintReader(IZKEM? objCZKEM = null)
+    {
+        _objCZKEM = objCZKEM ?? new ZKEMWrapper();
+    }
 
     public class Logs
     {
