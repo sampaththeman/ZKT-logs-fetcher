@@ -6,7 +6,8 @@
     <ImplicitUsings>enable</ImplicitUsings>
     <Nullable>enable</Nullable>
     <DockerDefaultTargetOS>Linux</DockerDefaultTargetOS>
-    <PlatformTarget>x86</PlatformTarget>
+    <PlatformTarget Condition="'$(Configuration)' != 'Test'">x86</PlatformTarget>
+    <PlatformTarget Condition="'$(Configuration)' == 'Test'">AnyCPU</PlatformTarget>
   </PropertyGroup>
 
   <ItemGroup>
